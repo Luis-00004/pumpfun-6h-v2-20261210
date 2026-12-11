@@ -4,11 +4,15 @@
 Mechanism -- time-of-life hazard, not momentum: most pump.fun coins die in
 their first minutes, so the core book only buys coins that have already
 survived that hazard window (>= 15 minutes old) with a broad holder base
-(>= 60 distinct buyers), are *still* attracting first-time buyers, and show
-low sell pressure against buy volume over the last five minutes -- a slow
-grind, not a spike. Core positions are held patiently (wide stop, trailing
-stop armed only after a large gain, two-hour maximum hold) because the edge
-is the survivor's right tail, not a quick flip.
+(>= 60 distinct buyers) and real money committed (>= 8 SOL of real quote
+reserve -- thinner survivors proved too fragile), are *still* attracting
+first-time buyers, and show low sell pressure against buy volume over the
+last five minutes -- a slow grind, not a spike. Core positions are held
+patiently (wide stop, two-hour maximum hold) because the edge is the
+survivor's right tail, not a quick flip, but gains are banked earlier than
+a pure ride: half is sold at +50% and a trailing stop arms at the same
+point, which trades some dev-window upside for a stress median that is no
+longer negative.
 
 A separate pace book keeps the round-trip guardrail reachable in a short
 final window: tiny, fast fresh-audience scalps on distinct coins, only while
@@ -32,7 +36,7 @@ SOL = makefun_bot.LAMPORTS_PER_SOL
 # --- core book: survivor grind ---------------------------------------------
 AGE_MIN_S = 900             # survived the early hazard window
 BUYERS_MIN = 60             # distinct buyers over the coin's life
-RESERVE_MIN = 2 * SOL
+RESERVE_MIN = 8 * SOL
 RESERVE_MAX = 40 * SOL
 FLOW_WINDOW_S = 300         # buy/sell volume window
 MIN_BUY_VOL_5M = SOL        # >= 1 SOL of buys in the last 5 minutes
@@ -45,10 +49,10 @@ CAP_FRACTION = 0.90         # stay under the per-batch size cap
 COOLDOWN_S = 1800           # after a core exit, leave the coin alone
 
 STOP = -0.50                # wide: the survivor thesis needs room
-TRAIL_ARM = 0.80            # trailing stop arms after +80% peak gain
-TRAIL = 0.35                # then exit 35% below the peak mark
+TRAIL_ARM = 0.50            # trailing stop arms after +50% peak gain
+TRAIL = 0.25                # then exit 25% below the peak mark
 TAKE_PROFIT = 2.50
-PARTIAL_TAKE = 1.00         # sell half at +100%: bank the principal, ride the rest
+PARTIAL_TAKE = 0.50         # sell half at +50%: bank gains early, ride the rest
 MAX_HOLD_S = 7200
 
 # --- pace book: guardrail scalps -------------------------------------------
